@@ -1,0 +1,28 @@
+providers:
+  - name: claude
+    type: claude
+    api_key: sk-ant-xxx
+    model: claude-sonnet-4-20250514
+    max_tokens: 8192
+    temperature: 0.3
+
+  - name: deepseek
+    type: openai_compat
+    api_key: sk-xxx
+    model: deepseek-chat
+    base_url: https://api.deepseek.com
+    max_tokens: 8192
+
+  # Native Claude CLI mode (spoofs claude-code headers)
+  # - name: native_claude
+  #   type: native_claude
+  #   api_key: sk-ant-xxx
+  #   model: claude-sonnet-4-20250514
+  #   max_tokens: 16384
+
+  # Mixin failover (primary + secondary)
+  # - name: mixin_main
+  #   type: mixin
+  #   primary: claude
+  #   secondary: deepseek
+  #   failover_interval_sec: 60
